@@ -759,6 +759,11 @@
   "resume": {
     "education": [
       {
+        "degree": "Master of Philosophy (MPhil) in Transportation and Highway Engineering Planning",
+        "institution": "Department of Civil Engineering, University of Moratuwa",
+        "period": "2026 - Present"
+      },
+      {
         "degree": "BSc (Hons) in Urban Informatics and Planning",
         "institution": "University of Moratuwa",
         "period": "Apr 2022 - May 2026",
@@ -767,6 +772,17 @@
       }
     ],
     "experience": [
+      {
+        "role": "Research Assistant - Transport Engineering Division",
+        "organization": "Department of Civil Engineering, University of Moratuwa",
+        "period": "2026 - Present",
+        "description": [
+          "MPhil Research: Developing a service-standard-based framework for multimodal urban corridor planning under land-use change, modelling road-space allocation among private vehicles, buses, cyclists, and pedestrians.",
+          "Working as Project Coordinator in the Road Safety for All project, comparing alternative legal entity models and proposing the most suitable institutional model for a road safety institution in Sri Lanka.",
+          "Prepared the comprehensive institutional model report and presentation in collaboration with the project team.",
+          "Developing a GIS-based land-use change and ridership model for six station catchments from Avissawella to Ratnapura under the Kelani Valley Railway Extension project."
+        ]
+      },
       {
         "role": "Assistant Project Manager",
         "organization": "EML Consultants PLC",
