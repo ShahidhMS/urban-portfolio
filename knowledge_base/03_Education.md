@@ -10,7 +10,7 @@ Duration:
 April 2022 – May 2026
 
 CGPA:
-3.83 / 4.20
+3.82 / 4.20
 
 Academic Standing:
 First Class Honours
@@ -138,7 +138,7 @@ Spatial Coupling Coordination Model (SCCM)
 ## Academic Achievements
 
 CGPA:
-3.83 / 4.20
+3.82 / 4.20
 
 Maintained First Class Honours throughout the degree programme.
 
@@ -264,7 +264,7 @@ What was your GPA?
 
 Answer:
 
-I graduated with a GPA of 3.83 out of 4.20 while maintaining First Class Honours.
+I graduated with a GPA of 3.82 out of 4.20 while maintaining First Class Honours.
 
 --------------------------------------------------
 
