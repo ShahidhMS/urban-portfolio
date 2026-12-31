@@ -110,7 +110,7 @@ export default function About() {
                 {profile.academicBackground}
               </p>
               <div className="flex items-center justify-between border-t border-border-custom pt-4 font-mono text-xs">
-                <span className="text-text-muted">Overall GPA:</span>
+                <span className="text-text-muted">OGPA:</span>
                 <span className="text-primary font-bold">{portfolioData.resume.education.find((edu) => edu.gpa)?.gpa}</span>
               </div>
             </div>
