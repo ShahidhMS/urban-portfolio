@@ -17,11 +17,11 @@ const railX = (z: number) => -24 - z * 0.34;
 // Land use: 0 residential, 1 commercial, 2 green, 3 civic
 const PALETTE = {
   dark: { zones: ["#FB923C", "#3B82F6", "#2DD4BF", "#CBD5E1"], base: "#101A2E", edge: "#2DD4BF", win: "#FFC48A", win2: "#8FEFE1", ground: "#0D1424", street: "#24344F", water: "#1D4E89", rail: "#F8FAFC" },
-  light: { zones: ["#F57C00", "#1E3A5F", "#00897B", "#94A3B8"], base: "#DCE5EF", edge: "#00897B", win: "#7E97B3", win2: "#00897B", ground: "#EDF2F7", street: "#CBD7E4", water: "#8DB7DC", rail: "#1E3A5F" },
+  light: { zones: ["#F98A25", "#1E78E8", "#12B5A0", "#EAF1F8"], base: "#5E8FCB", edge: "#F4FAFF", win: "#1B4A86", win2: "#FFF3D6", ground: "#B4CBE3", street: "#EEF4FA", water: "#2B7FD0", rail: "#14335C" },
 };
 
 const NOISE = /* glsl */ `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}`;
-const FADE = /* glsl */ `float fade(float d){return 1.0-smoothstep(uFar*0.35,uFar,d);}`;
+const FADE = /* glsl */ `uniform float uLight; float fade(float d){return 1.0-smoothstep(uFar*mix(0.35,0.55,uLight),uFar,d);}`;
 
 export interface City {
   setProgress(p: number): void;
@@ -95,30 +95,32 @@ export function createCity(canvas: HTMLCanvasElement, opts: { dark: boolean; sti
         gl_Position=projectionMatrix*mv;
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uBase,uEdge,uWin,uWin2,uZones[4]; uniform float uTime,uPlan,uFar,uLight;
+      uniform vec3 uBase,uEdge,uWin,uWin2,uZones[4]; uniform float uTime,uPlan,uFar;
       varying vec3 vL,vN,vS; varying vec2 vM; varying float vD; ${NOISE} ${FADE}
       void main(){
         vec3 zone = vM.x<.5?uZones[0]:vM.x<1.5?uZones[1]:vM.x<2.5?uZones[2]:uZones[3];
         bool top=vN.y>.5; vec3 c;
+        // daylight: each building carries its land-use colour from the start
+        vec3 base=mix(uBase,mix(zone,vec3(.62,.86,1.)*mix(vec3(1.),zone,.35),.05+.22*vM.y),uLight);
         if(top){
           vec2 e=min(vL.xz+vS.xz*.5,vS.xz*.5-vL.xz); float d=min(e.x,e.y);
           float line=1.-smoothstep(.02,.09+vD*.0011,d);
-          vec3 plan=mix(zone,uBase,.16+vM.y*.34);
-          c=mix(uBase*mix(1.35,1.03,uLight),plan,max(uPlan,vM.x>1.5&&vM.x<2.5?.5:0.));
+          vec3 plan=mix(zone,mix(uBase,vec3(1.),uLight),(.16+vM.y*.34)*mix(1.,.3,uLight));
+          c=mix(base*mix(1.35,1.16,uLight),plan,max(uPlan,vM.x>1.5&&vM.x<2.5?.5:0.));
           c=mix(c,mix(uEdge,zone,.35),line*mix(.75,.45,uPlan));
         } else {
           float along=abs(vN.x)>.5?vL.z:vL.x; float w=abs(vN.x)>.5?vS.z:vS.x;
           float shade=abs(vN.x)>.5?.72:1.;
-          c=uBase*mix(shade,mix(.9,1.,shade),uLight);
+          c=base*shade*mix(1.,mix(.72,1.12,clamp(vL.y/9.,0.,1.)),uLight);
           vec2 g=vec2((along+w*.5)/.36,vL.y/.44); vec2 id=floor(g),f=fract(g);
           float win=step(.2,f.x)*step(f.x,.78)*step(.26,f.y)*step(f.y,.78);
           float r=h21(id+vM.y*97.+vec2(vN.x*7.,vN.z*3.));
           float lit=step(mix(.58,.3,uLight),r)*(.72+.28*sin(uTime*.7+r*60.));
           float detail=1.-smoothstep(38.,78.,vD);
-          c=mix(c,mix(uWin,uWin2,step(.86,r)),win*lit*detail*mix(.9,.45,uLight)*(1.-uPlan)*step(.6,vS.y));
+          c=mix(c,mix(uWin,uWin2,step(mix(.86,.7,uLight),r)),win*lit*detail*mix(.9,.62,uLight)*(1.-uPlan)*step(.6,vS.y));
           float ed=min(along+w*.5,w*.5-along);
           c=mix(c,uEdge,(1.-smoothstep(.0,.045+vD*.0006,ed))*.28);
-          c=mix(c,zone*.55,uPlan*.8);
+          c=mix(c,zone*mix(.55,.62,uLight),uPlan*.8);
         }
         gl_FragColor=vec4(c,fade(vD)); if(gl_FragColor.a<.01)discard;
         #include <colorspace_fragment>

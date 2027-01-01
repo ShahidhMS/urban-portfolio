@@ -100,7 +100,7 @@ export default function Skills() {
         if (!el) return;
         const lift = (1 - i) * (26 + spread * 128);
         el.style.transform = `translateZ(${lift}px)`;
-        el.style.opacity = String(spread < 0.5 || a === i ? 1 : 0.34);
+        el.style.opacity = spread < 0.5 || a === i ? "1" : "var(--rest)";
       });
     };
     draw(scrollYProgress.get());

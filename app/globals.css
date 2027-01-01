@@ -18,11 +18,11 @@
 }
 
 :root {
-  --primary: #1E3A5F;      /* Deep Blue */
-  --secondary: #00897B;    /* Teal */
-  --accent: #F57C00;       /* Orange */
+  --primary: #2563EB;      /* Blue, same family as dark mode */
+  --secondary: #0B8378;    /* Teal */
+  --accent: #F07013;       /* Orange */
   
-  --bg-base: #F8FAFC;      /* Light Off-White */
+  --bg-base: #F3F8FD;      /* Light sky white */
   --bg-card: #FFFFFF;      /* Pure White */
   --border-custom: #E2E8F0; /* Light Slate Border */
   --text-base: #0F172A;    /* Dark Slate Text */
