@@ -28,8 +28,8 @@
   --text-base: #0F172A;    /* Dark Slate Text */
   --text-muted: #475569;   /* Muted Gray Text */
   
-  --font-outfit: 'Outfit', sans-serif;
-  --font-inter: 'Inter', sans-serif;
+  --font-outfit: 'Outfit Variable', 'Outfit';
+  --font-inter: 'Inter Variable', 'Inter';
 }
 
 :root.dark {

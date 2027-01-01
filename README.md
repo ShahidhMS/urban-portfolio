@@ -102,3 +102,11 @@ To deploy as a static website on GitHub Pages:
    ```
    This will generate a static build in the `out` directory.
 3. Commit and push the `out` directory to your `gh-pages` branch, or configure GitHub Actions to build and deploy.
+
+## Animated version (January 2027)
+
+- All text still comes from `data/portfolioData.json`. Change it there and every scene updates.
+- Scenes are in `app/scenes/`: `Hero` and `city` (3D city), `Career` (rail line), `Skills` (layer stack), `Flight` (project fly-through), `ProjectIndex`, `Gallery`, `Recognition`, `Contact`.
+- Styles are in `app/site.css`. The colours are still the variables at the top of `app/globals.css`.
+- The site shows light copies of the project images from `public/media/lg` (up to 1920px) and `public/media/sm` (up to 800px). For a new image in `public/projects/name.png`, also add `public/media/lg/name.webp` and `public/media/sm/name.webp`.
+- Phones, small windows and "reduce motion" get the same content as simple lists.

@@ -50,7 +50,7 @@ export default function WorldMap() {
         minZoom: 5,
         maxZoom: 12,
         scrollWheelZoom: false,
-        attributionControl: false,
+        attributionControl: true,
       });
 
       // Add custom scale control
@@ -101,14 +101,14 @@ export default function WorldMap() {
 
       const popupContent = `
         <div class="p-2 select-none">
-          <span class="text-[9px] font-mono font-bold uppercase tracking-wider text-secondary">
+          <span class="text-[9px] font-semibold text-secondary">
             ${proj.category}
           </span>
           <h3 class="font-display font-bold text-sm text-text-base leading-tight mt-0.5 mb-1.5">
             ${proj.title}
           </h3>
           <div class="flex items-center gap-1 text-[10px] text-text-muted mb-2">
-            <span class="font-semibold text-accent">📍 Zone:</span> ${name}
+            ${name}
           </div>
           <div class="flex flex-wrap gap-1 mb-2">
             ${proj.tools
@@ -130,7 +130,7 @@ export default function WorldMap() {
   }, [leafletLoaded, LInstance, theme]);
 
   return (
-    <div className="relative w-full h-[450px] rounded-lg border border-border-custom overflow-hidden shadow-lg bg-bg-card">
+    <div className="map-box">
       {/* Map Element */}
       <div ref={mapRef} className={`w-full h-full z-0 ${theme === "dark" ? "dark-map" : ""}`} />
 
@@ -139,25 +139,12 @@ export default function WorldMap() {
         <div className="absolute inset-0 bg-bg-card flex items-center justify-center z-10">
           <div className="flex flex-col items-center gap-3">
             <div className="w-8 h-8 border-4 border-secondary border-t-transparent rounded-full animate-spin"></div>
-            <span className="font-mono text-xs text-text-muted uppercase tracking-wider">
-              Rendering Coordinates...
+            <span className="font-mono text-xs text-text-muted">
+              Loading map
             </span>
           </div>
         </div>
       )}
-
-      {/* Floating HUD Panel */}
-      <div className="absolute top-4 right-4 z-10 glass-card px-4 py-3 border border-border-custom rounded-md pointer-events-none select-none max-w-[200px]">
-        <span className="font-mono text-[9px] uppercase tracking-widest text-secondary font-bold block mb-1">
-          Geo-Location Index
-        </span>
-        <h4 className="text-[11px] font-bold text-text-base leading-snug">
-          Interactive World Project Map
-        </h4>
-        <p className="text-[10px] text-text-muted mt-1 leading-tight">
-          Click on any marker to inspect geospatial analyses conducted across project regions.
-        </p>
-      </div>
 
       {/* Leaflet Custom Marker Styling */}
       <style jsx global>{`
@@ -166,7 +153,7 @@ export default function WorldMap() {
           border: none;
         }
         .dark-map .leaflet-tile-container {
-          filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+          filter: none;
         }
       `}</style>
     </div>

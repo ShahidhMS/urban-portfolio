@@ -1,24 +1,11 @@
 import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import "@fontsource-variable/outfit/index.css";
+import "@fontsource-variable/inter/index.css";
 import "./globals.css";
+import "./site.css";
 import { ThemeProvider } from "./context/ThemeContext";
 import portfolioData from "../data/portfolioData.json";
 import Script from "next/script";
-import AIAssistant from "./components/AIAssistant";
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Shahidh Saliheen | Urban Planner • GIS & Spatial Data Analyst",
@@ -35,9 +22,18 @@ export const metadata: Metadata = {
     "Google Earth Engine"
   ],
   authors: [{ name: "Shahidh Saliheen" }],
+  metadataBase: new URL("https://shahidhms.github.io"),
+  openGraph: {
+    title: "Shahidh Saliheen, Urban Planner and GIS Specialist",
+    description: "Building sustainable cities through data, technology and planning. Projects, maps and 3D models.",
+    url: "/urban-portfolio/",
+    type: "website",
+    images: [{ url: "/urban-portfolio/media/og.jpg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image" },
   icons: {
-    icon: "/urban-portfolio/logo.png",
-    apple: "/urban-portfolio/logo.png",
+    icon: "/urban-portfolio/media/icon.png",
+    apple: "/urban-portfolio/media/icon.png",
   },
 };
 
@@ -51,10 +47,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${inter.variable} h-full antialiased scroll-smooth`}
+      className="dark antialiased"
       suppressHydrationWarning
     >
       <head>
+        {/* set the saved theme before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");document.documentElement.classList.add("light")}}catch(e){}` }} />
         {gaId && gaId !== "G-XXXXXXXXXX" && (
           <>
             <Script
@@ -72,10 +70,9 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body className="min-h-full flex flex-col bg-bg-base text-text-base transition-colors duration-300 font-sans">
+      <body>
         <ThemeProvider>
           {children}
-          {/* <AIAssistant /> */}
         </ThemeProvider>
       </body>
     </html>

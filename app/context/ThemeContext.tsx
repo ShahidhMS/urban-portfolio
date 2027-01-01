@@ -1,60 +1,35 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
 
-interface ThemeContextType {
-  theme: Theme;
-  toggleTheme: () => void;
-}
+const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | undefined>(undefined);
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
+/** Dark first; the visitor's own choice is kept. layout.tsx sets the class before first paint. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark"); // Default to dark mode for portfolio
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    // Access localStorage on client-side
-    const savedTheme = localStorage.getItem("theme") as Theme | null;
-    const initialTheme =
-      savedTheme ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
-    const timer = setTimeout(() => {
-      setTheme(initialTheme);
+    const t = setTimeout(() => {
+      if (document.documentElement.classList.contains("light")) setTheme("light");
     }, 0);
-
-    return () => clearTimeout(timer);
+    return () => clearTimeout(t);
   }, []);
 
-  useEffect(() => {
-    const root = window.document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-      root.classList.remove("light");
-    } else {
-      root.classList.remove("dark");
-      root.classList.add("light");
-    }
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+  const toggleTheme = useCallback(() => {
+    const next: Theme = document.documentElement.classList.contains("light") ? "dark" : "light";
+    document.documentElement.classList.toggle("light", next === "light");
+    document.documentElement.classList.toggle("dark", next === "dark");
+    try { localStorage.setItem("theme", next); } catch { /* private mode */ }
+    setTheme(next);
+  }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
   const context = useContext(ThemeContext);
-  if (context === undefined) {
-    throw new Error("useTheme must be used within a ThemeProvider");
-  }
+  if (!context) throw new Error("useTheme must be used within a ThemeProvider");
   return context;
 }
