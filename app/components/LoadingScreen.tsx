@@ -7,17 +7,14 @@ import { getAssetPath } from "../utils/assetPath";
 
 const logs = [
   "Initializing geospatial environment...",
-  "Setting coordinate system to EPSG:4326 (WGS 84)...",
   "Loading Sentinel-2 and Landsat raster tiles...",
-  "Querying PostGIS spatial databases...",
-  "Parsing GeoJSON vectors and network layers...",
   "Raising the city model...",
   "Systems ready. Opening the spatial portal...",
 ];
 const icons = [Globe, Layers, Database, Compass, MapPin];
-const MIN = 2400; // shortest time on screen, ms
-const MAX = 7000; // open anyway after this, even on a slow connection
-const OPEN = 1250; // length of the opening, ms
+const MIN = 1000; // shortest time on screen, ms
+const MAX = 4500; // open anyway after this, even on a slow connection
+const OPEN = 850; // length of the opening, ms
 
 /**
  * Shown while the page loads. layout.tsx adds "is-loading" before first paint; without that class
@@ -42,7 +39,8 @@ export default function LoadingScreen() {
     Promise.all([cityReady, photo.decode().catch(() => {}), document.fonts?.ready]).then(() => { real = true; });
 
     const tick = (now: number) => {
-      const dt = Math.min(60, now - last), age = now - start;
+      // the first frame can carry a time slightly before "start", so never step backwards
+      const dt = Math.min(60, Math.max(0, now - last)), age = now - start;
       last = now;
       if (!opening) {
         const ok = real || age > MAX;
@@ -50,7 +48,7 @@ export default function LoadingScreen() {
         p = Math.min(ok ? 1 : 0.92, p + dt / MIN);
         bar.current!.style.transform = `scaleX(${p})`;
         setPct(Math.floor(p * 100));
-        if (p >= 1) opening = now + 260;
+        if (p >= 1) opening = now + 80;
       } else if (now >= opening) {
         const t = Math.min(1, (now - opening) / OPEN);
         if (body.current!.style.pointerEvents !== "none") {
