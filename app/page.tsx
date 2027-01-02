@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import LoadingScreen from "./components/LoadingScreen";
 import CVDownloadModal from "./components/CVDownloadModal";
 import Hero from "./scenes/Hero";
 import About from "./scenes/About";
@@ -26,6 +27,7 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <LoadingScreen />
       <div className="site">
         <Navbar />
         <main>

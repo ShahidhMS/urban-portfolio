@@ -51,8 +51,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* set the saved theme before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");document.documentElement.classList.add("light")}}catch(e){}` }} />
+        {/* set the saved theme and start the loading screen before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");document.documentElement.classList.add("light")}}catch(e){}if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("is-loading");setTimeout(function(){document.documentElement.classList.remove("is-loading")},12000)}` }} />
         {gaId && gaId !== "G-XXXXXXXXXX" && (
           <>
             <Script

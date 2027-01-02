@@ -27,3 +27,18 @@ export function usePinned() {
     () => false
   );
 }
+
+const STILL = "(prefers-reduced-motion: reduce)";
+
+/** True when the visitor asked for less motion (false in the prebuilt HTML, so both always match). */
+export function useStill() {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(STILL);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(STILL).matches,
+    () => false
+  );
+}

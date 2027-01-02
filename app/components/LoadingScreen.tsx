@@ -1,129 +1,104 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Compass, Database, Globe, Layers, MapPin } from "lucide-react";
+import { cityReady, openSite } from "../lib/ready";
+import { getAssetPath } from "../utils/assetPath";
 
 const logs = [
-  "Initializing Geospatial Environment...",
-  "Setting Projection Coordinate System to EPSG:4326 (WGS 84)...",
+  "Initializing geospatial environment...",
+  "Setting coordinate system to EPSG:4326 (WGS 84)...",
   "Loading Sentinel-2 and Landsat raster tiles...",
-  "Querying PostgreSQL/PostGIS spatial databases...",
-  "Parsing GeoJSON vectors and topological network layers...",
-  "Rendering Smart Cities indicators...",
-  "Systems Ready. Launching Spatial Dashboard..."
+  "Querying PostGIS spatial databases...",
+  "Parsing GeoJSON vectors and network layers...",
+  "Raising the city model...",
+  "Systems ready. Opening the spatial portal...",
 ];
+const icons = [Globe, Layers, Database, Compass, MapPin];
+const MIN = 2400; // shortest time on screen, ms
+const MAX = 7000; // open anyway after this, even on a slow connection
+const OPEN = 1250; // length of the opening, ms
 
-export default function LoadingScreen({ onComplete }: { onComplete: () => void }) {
-  const [step, setStep] = useState(0);
-  const [progress, setProgress] = useState(0);
-
-  const icons = [
-    <Globe className="w-8 h-8 animate-spin text-secondary" key="globe" />,
-    <Layers className="w-8 h-8 text-primary" key="layers" />,
-    <Database className="w-8 h-8 text-accent" key="db" />,
-    <Compass className="w-8 h-8 text-secondary" key="compass" />,
-    <MapPin className="w-8 h-8 animate-bounce text-accent" key="pin" />
-  ];
+/**
+ * Shown while the page loads. layout.tsx adds "is-loading" before first paint; without that class
+ * (no JavaScript, reduced motion, or a direct link to a project) the site shows straight away.
+ * It ends with the radar circle opening onto the hero.
+ */
+export default function LoadingScreen() {
+  const root = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  const [pct, setPct] = useState(0);
+  const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    // Progress increment timer
-    const progressInterval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(progressInterval);
-          return 100;
-        }
-        return prev + 1;
-      });
-    }, 20);
+    const html = document.documentElement;
+    if (!html.classList.contains("is-loading")) return;
+    let raf = 0, real = false, p = 0, last = performance.now(), opening = 0;
+    const start = last;
+    const photo = new Image();
+    photo.src = getAssetPath("/media/portrait.webp");
+    Promise.all([cityReady, photo.decode().catch(() => {}), document.fonts?.ready]).then(() => { real = true; });
 
-    // Step increment timer
-    const stepInterval = setInterval(() => {
-      setStep((prev) => {
-        if (prev >= logs.length - 1) {
-          clearInterval(stepInterval);
-          return prev;
+    const tick = (now: number) => {
+      const dt = Math.min(60, now - last), age = now - start;
+      last = now;
+      if (!opening) {
+        const ok = real || age > MAX;
+        // runs at its own pace, but holds near the end until everything is really ready
+        p = Math.min(ok ? 1 : 0.92, p + dt / MIN);
+        bar.current!.style.transform = `scaleX(${p})`;
+        setPct(Math.floor(p * 100));
+        if (p >= 1) opening = now + 260;
+      } else if (now >= opening) {
+        const t = Math.min(1, (now - opening) / OPEN);
+        if (body.current!.style.pointerEvents !== "none") {
+          body.current!.style.pointerEvents = "none";
+          openSite();
         }
-        return prev + 1;
-      });
-    }, 350);
-
-    return () => {
-      clearInterval(progressInterval);
-      clearInterval(stepInterval);
+        const full = Math.hypot(innerWidth, innerHeight) / 2 + 40;
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const r = full * e;
+        root.current!.style.setProperty("--hole", `${r}px`);
+        ring.current!.style.transform = `translate(-50%,-50%) scale(${r / 150})`;
+        ring.current!.style.opacity = String(Math.min(1, t * 8) * (1 - t * 0.6));
+        body.current!.style.opacity = String(Math.max(0, 1 - t * 4));
+        body.current!.style.transform = `scale(${1 + t * 0.5})`;
+        if (t >= 1) {
+          html.classList.remove("is-loading");
+          setGone(true);
+          return;
+        }
+      }
+      raf = requestAnimationFrame(tick);
     };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
-  useEffect(() => {
-    if (progress === 100) {
-      const timeout = setTimeout(() => {
-        onComplete();
-      }, 500);
-      return () => clearTimeout(timeout);
-    }
-  }, [progress, onComplete]);
+  if (gone) return null;
+  const step = Math.min(logs.length - 1, Math.floor((pct / 100) * logs.length));
+  const Icon = icons[step % icons.length];
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B0F19] text-white select-none">
-      {/* Background Spatial Grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(45,212,191,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(45,212,191,0.015)_1px,transparent_1px)] bg-[size:30px_30px] opacity-40"></div>
-      
-      {/* Animated Radar Circle */}
-      <div className="absolute w-[300px] h-[300px] border border-secondary/10 rounded-full flex items-center justify-center animate-pulse">
-        <div className="w-[200px] h-[200px] border border-secondary/20 rounded-full flex items-center justify-center">
-          <div className="w-[100px] h-[100px] border border-secondary/35 rounded-full"></div>
-        </div>
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center max-w-lg px-6 w-full text-center">
-        {/* Animated Icon Container */}
-        <div className="mb-8 w-16 h-16 flex items-center justify-center rounded-lg bg-bg-card/10 border border-secondary/30 shadow-lg shadow-secondary/10">
-          {icons[step % icons.length]}
-        </div>
-
-        {/* Name and Title */}
-        <h1 className="font-display font-black text-3xl tracking-wider text-white uppercase mb-3 flex flex-col gap-1.5">
-          <span>Shahidh MS</span>
-          <span className="text-secondary text-xl tracking-[0.2em] font-extrabold">Spatial Portal</span>
-        </h1>
-        <p className="font-mono text-xs tracking-widest text-[#94A3B8] uppercase mb-8">
-          Geographic Information Systems • Urban Analytics
-        </p>
-
-        {/* Progress Bar */}
-        <div className="w-full h-1 bg-slate-800 rounded-full overflow-hidden mb-6 border border-slate-700/50">
-          <motion.div
-            className="h-full bg-gradient-to-r from-secondary to-primary"
-            initial={{ width: 0 }}
-            animate={{ width: `${progress}%` }}
-            transition={{ ease: "easeOut" }}
-          ></motion.div>
-        </div>
-
-        {/* Logs terminal */}
-        <div className="w-full text-left font-mono text-[10px] h-20 text-[#94A3B8]/80 select-all overflow-hidden p-3 bg-black/40 border border-slate-800 rounded-sm">
-          <div className="text-secondary/70 mb-1 flex items-center gap-1.5">
-            <span className="inline-block w-1.5 h-1.5 bg-secondary rounded-full animate-ping"></span>
-            <span>$ cat /sys/gis/boot.log</span>
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={step}
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -5 }}
-              transition={{ duration: 0.15 }}
-              className="text-[#94A3B8] leading-relaxed truncate"
-            >
-              &gt; {logs[step]}
-            </motion.p>
-          </AnimatePresence>
-          <div className="mt-2 text-[#94A3B8]/40">
-            Progress: {progress}% | EPSG:4326 | LatLng: 30.267, -97.743
+    <div className="loader" role="status" aria-label="Loading the portfolio">
+      <div ref={root} className="loader-cover">
+        <div className="loader-radar" aria-hidden="true"><i /><i /><i /><b /></div>
+        <div ref={body} className="loader-body" aria-hidden="true">
+          <span className="loader-icon" key={step}><Icon size={32} /></span>
+          <p className="loader-name">Shahidh MS</p>
+          <p className="loader-portal">Spatial Portal</p>
+          <p className="loader-sub">Geographic Information Systems • Urban Analytics</p>
+          <span className="loader-bar"><i ref={bar} /></span>
+          <div className="loader-log">
+            <p><i />$ cat /sys/gis/boot.log</p>
+            <p key={step} className="loader-line">&gt; {logs[step]}</p>
+            <p>Progress: {pct}% | EPSG:4326 | LatLng: 6.927, 79.861</p>
           </div>
         </div>
       </div>
+      <div ref={ring} className="loader-ring" aria-hidden="true" />
     </div>
   );
 }

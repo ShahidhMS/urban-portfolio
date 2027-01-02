@@ -391,3 +391,32 @@ html:not(.dark) .nav:not(.solid) nav a { color: var(--text-base); }
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
   .hero-person img { -webkit-mask: linear-gradient(#000 72%, transparent 98%); mask: linear-gradient(#000 72%, transparent 98%); }
 }
+
+/* ---------- loading screen: always dark, then the radar circle opens onto the site ---------- */
+.loader { display: none; }
+html.is-loading { overflow: hidden; }
+html.is-loading .loader { display: block; position: fixed; inset: 0; z-index: 200; overflow: hidden; color: #fff; user-select: none; }
+.loader-cover { --hole: -2px; position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(rgba(45, 212, 191, 0.05) 1px, transparent 1px) 50% 50% / 30px 30px, linear-gradient(90deg, rgba(45, 212, 191, 0.05) 1px, transparent 1px) 50% 50% / 30px 30px, #0b0f19; -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 2px)); mask: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 2px)); }
+.loader-radar { position: absolute; left: 50%; top: 50%; width: min(620px, 92vmin); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.loader-radar > * { position: absolute; inset: 0; border-radius: 50%; }
+.loader-radar i { border: 1px solid rgba(45, 212, 191, 0.16); }
+.loader-radar i:nth-child(2) { inset: 17%; border-color: rgba(45, 212, 191, 0.22); }
+.loader-radar i:nth-child(3) { inset: 34%; border-color: rgba(45, 212, 191, 0.3); }
+.loader-radar b { background: conic-gradient(transparent 72%, rgba(45, 212, 191, 0.2)); animation: loader-sweep 2.6s linear infinite; }
+@keyframes loader-sweep { to { transform: rotate(1turn); } }
+.loader-ring { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; border-radius: 50%; opacity: 0; box-shadow: 0 0 0 1.5px #2dd4bf, 0 0 26px 3px rgba(45, 212, 191, 0.55); transform: translate(-50%, -50%) scale(0); }
+.loader-body { position: relative; display: flex; flex-direction: column; align-items: center; width: min(512px, 100%); padding-inline: 24px; text-align: center; }
+.loader-icon { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 30px; border-radius: 10px; color: #2dd4bf; background: #151d30; border: 1px solid rgba(45, 212, 191, 0.35); box-shadow: 0 10px 30px rgba(45, 212, 191, 0.14); }
+.loader-icon svg { animation: loader-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes loader-pop { from { transform: scale(0.5) rotate(-35deg); opacity: 0; } }
+.loader-name { font: 900 1.95rem/1.1 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; }
+.loader-portal { margin: 8px 0 14px; color: #2dd4bf; font: 800 1.25rem/1.1 var(--font-display); letter-spacing: 0.2em; margin-right: -0.2em; text-transform: uppercase; }
+.loader-sub { margin-bottom: 30px; color: #94a3b8; font: 0.78rem/1.5 ui-monospace, Consolas, monospace; }
+.loader-bar { width: 100%; height: 4px; margin-bottom: 22px; border-radius: 2px; overflow: hidden; background: #1e293b; }
+.loader-bar i { display: block; height: 100%; background: linear-gradient(90deg, #2dd4bf, #3b82f6 70%, #fb923c); transform: scaleX(0); transform-origin: 0 50%; }
+.loader-log { width: 100%; padding: 12px 14px; text-align: left; color: #94a3b8; font: 0.72rem/1.75 ui-monospace, Consolas, monospace; background: rgba(0, 0, 0, 0.4); border: 1px solid #1e293b; border-radius: 4px; }
+.loader-log p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loader-log p:first-child { color: #2dd4bf; }
+.loader-log p:first-child i { display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #2dd4bf; }
+.loader-log .loader-line { color: #e2e8f0; animation: loader-line 0.2s; }
+@keyframes loader-line { from { opacity: 0; transform: translateY(5px); } }

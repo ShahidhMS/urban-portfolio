@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import Dialog from "../components/Dialog";
 import { albums, type Album } from "../lib/content";
+import { useStill } from "../lib/motion";
 import { media } from "../utils/assetPath";
 
 const N = albums.length, STEP = 360 / N;
@@ -19,7 +19,7 @@ export default function Gallery() {
   const [play, setPlay] = useState(true);
   const [open, setOpen] = useState<Album | null>(null);
   const [shot, setShot] = useState(0);
-  const still = useReducedMotion();
+  const still = useStill();
   const shots = open?.mediaGroup?.length ? open.mediaGroup : open ? [open.imageUrl] : [];
 
   useEffect(() => {

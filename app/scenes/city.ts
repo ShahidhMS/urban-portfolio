@@ -28,6 +28,8 @@ export interface City {
   setTheme(dark: boolean): void;
   setPointer(x: number, y: number): void;
   setActive(on: boolean): void;
+  /** Starts the buildings growing. */
+  launch(): void;
   dispose(): void;
 }
 
@@ -204,7 +206,7 @@ export function createCity(canvas: HTMLCanvasElement, opts: { dark: boolean; sti
     shared.uLight.value = dark ? 0 : 1;
     dirty = true;
   };
-  let target = 0, prog = 0, mx = 0, my = 0, px = 0, py = 0, raf = 0, active = false, dirty = true, last = 0, start = 0;
+  let target = 0, prog = 0, mx = 0, my = 0, px = 0, py = 0, raf = 0, active = false, dirty = true, last = 0, start = 0, launched = false;
 
   const place = () => {
     const lift = ramp(prog, 0.12, 0.78);
@@ -223,10 +225,10 @@ export function createCity(canvas: HTMLCanvasElement, opts: { dark: boolean; sti
     raf = active ? requestAnimationFrame(frame) : 0;
     const dt = Math.min(0.05, (t - last) / 1000 || 0);
     last = t;
-    if (!start) start = t;
+    if (!start && launched) start = t;
     if (!opts.still) {
       shared.uTime.value += dt;
-      shared.uGrow.value = clamp((t - start) / 2400);
+      shared.uGrow.value = start ? clamp((t - start) / 2400) : 0;
     }
     const k = 1 - Math.exp(-dt * 9);
     const moved = Math.abs(target - prog) > 1e-4;
@@ -254,6 +256,7 @@ export function createCity(canvas: HTMLCanvasElement, opts: { dark: boolean; sti
     setProgress: (p) => { target = p; },
     setTheme,
     setPointer: (x, y) => { if (!opts.still) { mx = x; my = y; } },
+    launch: () => { launched = true; },
     setActive: (on) => {
       if (on === active) return;
       active = on;

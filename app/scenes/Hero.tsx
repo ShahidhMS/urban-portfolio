@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, useScroll, useReducedMotion } from "framer-motion";
+import { animate, useScroll } from "framer-motion";
 import { profile, stats, openCV } from "../lib/content";
-import { clamp, ramp } from "../lib/motion";
+import { clamp, ramp, useStill } from "../lib/motion";
 import { getAssetPath } from "../utils/assetPath";
 import { useTheme } from "../context/ThemeContext";
+import { markCityReady, onOpen } from "../lib/ready";
 import type { City } from "./city";
 
 const [FIRST, LAST] = profile.name.toUpperCase().split(" ");
@@ -30,13 +31,13 @@ export default function Hero() {
   const role = useRef<HTMLDivElement>(null);
   const plan = useRef<HTMLDivElement>(null);
   const city = useRef<City | null>(null);
-  const still = useReducedMotion();
+  const still = useStill();
   const { theme } = useTheme();
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
 
   // 3D city: loaded after the text, paused when off screen
   useEffect(() => {
-    let gone = false, io: IntersectionObserver | undefined;
+    let gone = false, io: IntersectionObserver | undefined, off = () => {};
     const c = canvas.current!;
     import("./city").then(({ createCity }) => {
       if (gone) return;
@@ -47,17 +48,21 @@ export default function Hero() {
           small: window.innerWidth < 800,
         });
       } catch {
+        markCityReady();
         return; // no WebGL: the CSS sky stays
       }
       city.current.setProgress(scrollYProgress.get());
       io = new IntersectionObserver(([e]) => city.current?.setActive(e.isIntersecting));
       io.observe(c);
-    });
+      off = onOpen(() => city.current?.launch());
+      markCityReady();
+    }).catch(markCityReady);
     const move = (e: PointerEvent) =>
       city.current?.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
     window.addEventListener("pointermove", move, { passive: true });
     return () => {
       gone = true;
+      off();
       io?.disconnect();
       window.removeEventListener("pointermove", move);
       city.current?.dispose();
@@ -104,12 +109,15 @@ export default function Hero() {
     };
     measure();
     document.fonts?.ready.then(measure);
-    const a = still ? null : animate(0, 1, { duration: 1.9, delay: 0.25, ease: "linear", onUpdate: (v) => { intro = v; draw(); } });
+    let a: ReturnType<typeof animate> | null = null;
+    const cancel = still ? () => {} : onOpen(() => {
+      a = animate(0, 1, { duration: 1.9, delay: 0.3, ease: "linear", onUpdate: (v) => { intro = v; draw(); } });
+    });
     const off = scrollYProgress.on("change", draw);
     let w = innerWidth;
     const onResize = () => { if (innerWidth !== w) { w = innerWidth; measure(); } };
     window.addEventListener("resize", onResize);
-    return () => { a?.stop(); off(); window.removeEventListener("resize", onResize); };
+    return () => { cancel(); a?.stop(); off(); window.removeEventListener("resize", onResize); };
   }, [scrollYProgress, still]);
 
   return (
