@@ -3,6 +3,7 @@ import "@fontsource-variable/outfit/index.css";
 import "@fontsource-variable/inter/index.css";
 import "./globals.css";
 import "./site.css";
+import "./chibi.css";
 import { ThemeProvider } from "./context/ThemeContext";
 import portfolioData from "../data/portfolioData.json";
 import Script from "next/script";

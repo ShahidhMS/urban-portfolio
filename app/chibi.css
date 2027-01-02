@@ -1,0 +1,135 @@
+/* The running character on the career line. Joint angles: 0 hangs straight down, negative swings forward. */
+:root { --prop-ink: #64748b; --prop-paper: #ffffff; }
+:root.dark { --prop-ink: #94a3b8; --prop-paper: #e8eef6; }
+.chibi .j, .chibi .c-body, .chibi .c-head { transition: transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1.1); }
+.chibi .c-eyes { transform-origin: 8px 1px; animation: c-blink 3.8s infinite; }
+@keyframes c-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+.chibi .c-body { animation: c-breathe 2.4s ease-in-out infinite; }
+@keyframes c-breathe { 50% { transform: translateY(-1.5px); } }
+
+/* running */
+.m-run .c-body { animation: c-bob 0.24s ease-in-out infinite alternate; }
+.m-run .c-head { transform: rotate(4deg); }
+.m-run .c-torso { transform: rotate(5deg); }
+.m-run .legF { animation: c-thigh 0.48s ease-in-out infinite alternate; }
+.m-run .legB { animation: c-thigh 0.48s ease-in-out infinite alternate-reverse; }
+.m-run .legFs { animation: c-shin 0.96s linear infinite; }
+.m-run .legBs { animation: c-shin 0.96s linear -0.48s infinite; }
+.m-run .armF { animation: c-swing 0.48s ease-in-out infinite alternate-reverse; }
+.m-run .armB { animation: c-swing 0.48s ease-in-out infinite alternate; }
+.m-run .armFf, .m-run .armBf { transform: rotate(-82deg); }
+.m-run .c-shadow { animation: c-shadow 0.24s ease-in-out infinite alternate; }
+@keyframes c-bob { from { transform: translateY(1px); } to { transform: translateY(-7px); } }
+@keyframes c-thigh { from { transform: rotate(-58deg); } to { transform: rotate(46deg); } }
+@keyframes c-shin { 0% { transform: rotate(18deg); } 30% { transform: rotate(8deg); } 55% { transform: rotate(52deg); } 78% { transform: rotate(88deg); } 100% { transform: rotate(18deg); } }
+@keyframes c-swing { from { transform: rotate(-52deg); } to { transform: rotate(58deg); } }
+@keyframes c-shadow { to { transform: scaleX(0.8); } }
+
+/* one pose per activity */
+.m-graduate .armF { transform: rotate(-150deg); animation: c-cheer 0.5s ease-in-out infinite alternate; }
+.m-graduate .armB { transform: rotate(150deg); animation: c-cheer2 0.5s ease-in-out infinite alternate; }
+.m-graduate .c-body { animation: c-hop 0.5s cubic-bezier(0.3, 0.7, 0.5, 1) infinite alternate; }
+@keyframes c-cheer { from { transform: rotate(-138deg); } to { transform: rotate(-164deg); } }
+@keyframes c-cheer2 { from { transform: rotate(138deg); } to { transform: rotate(164deg); } }
+@keyframes c-hop { to { transform: translateY(-9px); } }
+.a-cap { animation: a-toss 2s cubic-bezier(0.35, 0, 0.65, 1) infinite; transform-origin: 0 -36px; }
+@keyframes a-toss { 0%, 22%, 84%, 100% { transform: none; } 53% { transform: translateY(-46px) rotate(190deg); } 82% { transform: rotate(360deg); } }
+.m-designer .armF { transform: rotate(-62deg); animation: c-place 1.4s ease-in-out infinite; }
+.m-designer .armFf { transform: rotate(-22deg); }
+.m-designer .armB { transform: rotate(-30deg); } .m-designer .armBf { transform: rotate(-50deg); }
+.m-designer .c-head { transform: rotate(7deg); }
+@keyframes c-place { 0%, 100% { transform: rotate(-92deg); } 50% { transform: rotate(-56deg); } }
+.m-transcribe .armF { transform: rotate(-42deg); } .m-transcribe .armB { transform: rotate(-52deg); }
+.m-transcribe .armFf { transform: rotate(-44deg); animation: c-type 0.17s infinite alternate; }
+.m-transcribe .armBf { transform: rotate(-40deg); animation: c-type 0.17s 0.08s infinite alternate; }
+@keyframes c-type { from { transform: rotate(-38deg); } to { transform: rotate(-54deg); } }
+.m-transcribe .c-head { animation: c-nod 0.9s ease-in-out infinite alternate; }
+@keyframes c-nod { from { transform: rotate(0); } to { transform: rotate(6deg); } }
+.m-architect .armF, .m-thesis .armF { transform: rotate(-74deg); }
+.m-architect .armF { animation: c-sketch 1.1s ease-in-out infinite alternate; } .m-architect .armFf { transform: rotate(-16deg); animation: c-sketch2 0.43s ease-in-out infinite alternate; }
+@keyframes c-sketch { from { transform: rotate(-58deg); } to { transform: rotate(-94deg); } }
+@keyframes c-sketch2 { from { transform: rotate(-4deg); } to { transform: rotate(-32deg); } }
+.m-architect .armB { transform: rotate(-38deg); } .m-architect .armBf { transform: rotate(-30deg); }
+.m-architect .c-head { transform: rotate(5deg); }
+.m-survey .c-body { transform: rotate(5deg); animation: none; } .m-survey .c-head { transform: translateX(3px) rotate(3deg); }
+.m-survey .armF { transform: rotate(-88deg); } .m-survey .armFf { transform: rotate(-24deg); animation: c-dial 0.8s ease-in-out infinite alternate; }
+.m-survey .armB { transform: rotate(-60deg); } .m-survey .armBf { transform: rotate(-60deg); }
+@keyframes c-dial { from { transform: rotate(-12deg); } to { transform: rotate(-34deg); } }
+.m-drone .armF { transform: rotate(-24deg); } .m-drone .armFf { transform: rotate(-66deg); animation: c-stick 0.5s ease-in-out infinite alternate; }
+.m-drone .armB { transform: rotate(-36deg); } .m-drone .armBf { transform: rotate(-62deg); }
+@keyframes c-stick { from { transform: rotate(-63deg); } to { transform: rotate(-71deg); } }
+.m-drone .c-head { animation: c-watch 3.2s ease-in-out infinite; }
+@keyframes c-watch { 0%, 100% { transform: rotate(-17deg); } 50% { transform: rotate(-9deg); } }
+.m-manager .armF { transform: rotate(-96deg); animation: c-point 2s ease-in-out infinite alternate; } .m-manager .armFf { transform: rotate(-4deg); }
+@keyframes c-point { from { transform: rotate(-112deg); } to { transform: rotate(-78deg); } }
+.m-manager .armB { transform: rotate(34deg); } .m-manager .armBf { transform: rotate(-88deg); }
+.m-energy .armF, .m-transport .armF { transform: rotate(-22deg); } .m-energy .armFf, .m-transport .armFf { transform: rotate(-72deg); }
+.m-energy .armB, .m-transport .armB { transform: rotate(-30deg); } .m-energy .armBf, .m-transport .armBf { transform: rotate(-66deg); animation: c-type 0.3s infinite alternate; }
+.m-energy .c-head, .m-transport .c-head { animation: c-look 2.8s ease-in-out infinite; }
+@keyframes c-look { 0%, 45%, 100% { transform: rotate(8deg); } 55%, 90% { transform: rotate(-9deg); } }
+.m-thesis .armF { animation: c-sketch 1.3s ease-in-out infinite alternate; } .m-thesis .armFf { transform: rotate(-14deg); }
+.m-thesis .armB { transform: rotate(-40deg); } .m-thesis .armBf { transform: rotate(-100deg); }
+.m-wave .armF { transform: rotate(-140deg); animation: c-cheer 0.4s infinite alternate; }
+.a-held-block { animation: a-held 1.4s linear infinite; }
+@keyframes a-held { 0%, 50% { opacity: 1; } 54%, 88% { opacity: 0; } 96% { opacity: 1; } }
+
+/* things at the stops: finished when still, moving only while he is there (.live) */
+.live .a-confetti rect { animation: a-fall 2.6s linear infinite; }
+@keyframes a-fall { from { transform: translateY(-34px); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(150px); opacity: 0; } }
+.a-confetti { opacity: 0; } .live .a-confetti { opacity: 1; }
+.live .a-rise-in { animation: a-rise 5.6s cubic-bezier(0.3, 1.3, 0.5, 1) infinite backwards; }
+@keyframes a-rise { from { transform: scaleY(0); } 12%, 92% { transform: none; } 100% { transform: scaleY(0); } }
+.live .a-wave path { animation: a-wave 0.7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes a-wave { from { transform: scaleY(0.3); } }
+.live .a-bubble { animation: a-pop 2.8s cubic-bezier(0.3, 1.5, 0.5, 1) infinite; transform-origin: 84px -96px; }
+@keyframes a-pop { 0% { transform: scale(0); } 16%, 90% { transform: none; } 100% { transform: scale(0); } }
+.a-draw { stroke-dasharray: 100; }
+.live .a-draw { animation: a-draw 4.4s ease-in-out infinite; }
+@keyframes a-draw { from { stroke-dashoffset: 100; } 76%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.live .a-beam { animation: a-beam 0.5s linear infinite; }
+@keyframes a-beam { to { stroke-dashoffset: -13; } }
+.live .a-hover { animation: a-hover 3.2s ease-in-out infinite; }
+@keyframes a-hover { 0%, 100% { transform: translate(-12px, 3px); } 50% { transform: translate(14px, -8px); } }
+.live .a-rotor { animation: a-rotor 0.09s linear infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes a-rotor { from { transform: scaleX(0.35); } }
+.live .a-blink { animation: a-blink 0.9s steps(2, jump-none) infinite; }
+@keyframes a-blink { to { opacity: 0.1; } }
+.a-scan { opacity: 0; } .live .a-scan { opacity: 0.24; }
+.live .a-tile { animation: a-tile 4s infinite backwards; }
+@keyframes a-tile { from, 8% { opacity: 0.12; } 14%, 92% { opacity: 1; } 100% { opacity: 0.12; } }
+.a-tick { stroke-dasharray: 10; } .live .a-tick { animation: a-tick 5s infinite backwards; }
+@keyframes a-tick { from, 10% { stroke-dashoffset: 10; } 17%, 94% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 10; } }
+.live .a-bar { animation: a-bar 5s cubic-bezier(0.2, 0.8, 0.2, 1) infinite backwards; }
+@keyframes a-bar { from { transform: scaleX(0); } 14%, 94% { transform: none; } 100% { transform: scaleX(0); } }
+.live .a-turbine { animation: a-spin 2.4s linear infinite; }
+.live .a-wheel { animation: a-spin 0.9s linear infinite; }
+.live .a-rays > path, .live .a-sun { animation: a-blink2 1.3s ease-in-out infinite alternate; }
+@keyframes a-spin { to { transform: rotate(1turn); } }
+@keyframes a-blink2 { to { opacity: 0.55; } }
+.live .a-shine { animation: a-shine 2.6s ease-in-out infinite; }
+@keyframes a-shine { from { transform: none; opacity: 0; } 35% { opacity: 0.45; } 80%, 100% { transform: translateX(36px); opacity: 0; } }
+.live .a-lanes rect:nth-child(1) { animation: a-lane1 3.6s ease-in-out infinite alternate; }
+.live .a-lanes rect:nth-child(2) { animation: a-lane2 3.6s ease-in-out infinite alternate; }
+@keyframes a-lane1 { from { width: 38px; } to { width: 16px; } }
+@keyframes a-lane2 { from { x: 39px; width: 16px; } to { x: 17px; width: 38px; } }
+.live .a-bus { animation: a-bus 5s cubic-bezier(0.3, 0.1, 0.2, 1) infinite; }
+@keyframes a-bus { from { transform: translateX(130px); opacity: 0; } 28%, 66% { transform: none; opacity: 1; } 100% { transform: translateX(130px); opacity: 0; } }
+.a-red, .a-amber { opacity: 0.25; }
+.live .a-red { animation: a-light 5s infinite; } .live .a-green { animation: a-light2 5s infinite; }
+@keyframes a-light { 0%, 24% { opacity: 0.2; } 28%, 66% { opacity: 1; } 70%, 100% { opacity: 0.2; } }
+@keyframes a-light2 { 0%, 24% { opacity: 1; } 28%, 66% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
+
+/* placing it on the line */
+.career-world svg.stage { position: absolute; width: 1px; height: 1px; overflow: visible; }
+.stage-props { opacity: 0.32; transition: opacity 0.45s, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); transform: scale(0.86); }
+.stage-props.past { opacity: 0.5; }
+.stage-props.live { opacity: 1; transform: none; }
+html:not(.dark) .stage-props { opacity: 0.55; } html:not(.dark) .stage-props.live { opacity: 1; }
+.runner { will-change: transform; filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.75)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); z-index: 3; }
+html:not(.dark) .runner { filter: drop-shadow(0 6px 10px rgba(20, 51, 92, 0.3)); }
+.career-view { container-type: size; }
+.career-world { --fig: clamp(0.72, calc(100cqh / 430px), 1.3); }
+.stage > g { transform: scale(var(--fig)); }
+/* phones: a small scene above each card */
+.mini { display: block; width: 100%; height: 190px; margin-bottom: 4px; }
+.career-list li:not(.live) * { animation-play-state: paused; }

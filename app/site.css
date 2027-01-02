@@ -108,7 +108,7 @@ html:not(.dark) .hero-stage { background: linear-gradient(#3f8fe0, #86bff2 34%, 
 .career-key i { width: 26px; height: 5px; border-radius: 3px; background: var(--secondary); }
 .career-key .k-study { background: var(--primary); }
 .career-view { position: relative; flex: 1; min-height: 0; }
-.career-world { position: absolute; top: 50%; left: 50%; will-change: transform; }
+.career-world { position: absolute; top: 49%; left: 50%; will-change: transform; }
 .career-track { position: absolute; overflow: visible; width: 1px; height: 1px; }
 .career-track path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .t-base { stroke: var(--line); stroke-width: 9; }
@@ -124,13 +124,13 @@ html:not(.dark) .hero-stage { background: linear-gradient(#3f8fe0, #86bff2 34%, 
 .stop::before { content: ""; position: absolute; left: 50%; width: 1px; height: 30px; background: var(--civic); opacity: 0.6; }
 .stop.above { transform: translate(-50%, calc(-100% - 42px)) scale(0.9); transform-origin: 50% 100%; }
 .stop.above::before { top: 100%; }
-.stop.below { transform: translate(-50%, 50px) scale(0.9); transform-origin: 50% 0; }
+.stop.below { transform: translate(-50%, 34px) scale(0.9); transform-origin: 50% 0; }
 .stop.below::before { bottom: 100%; }
 .stop.is-past { opacity: calc(var(--rest) + 0.17); }
 .stop.is-active { opacity: 1; z-index: 2; }
 .stop.above.is-active { transform: translate(-50%, calc(-100% - 42px)); }
-.stop.below.is-active { transform: translate(-50%, 50px); }
-.stop.is-now { width: 420px; }
+.stop.below.is-active { transform: translate(-50%, 34px); }
+.stop.is-now { width: 390px; }
 .stop-card { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 18px 20px; text-align: left; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--line); transition: border-color 0.3s, box-shadow 0.3s; }
 .is-active .stop-card { border-color: var(--secondary); box-shadow: 0 18px 60px -18px var(--glow), 0 0 0 1px var(--secondary); }
 .study.is-active .stop-card { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
@@ -420,3 +420,6 @@ html.is-loading .loader { display: block; position: fixed; inset: 0; z-index: 20
 .loader-log p:first-child i { display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #2dd4bf; }
 .loader-log .loader-line { color: #e2e8f0; animation: loader-line 0.2s; }
 @keyframes loader-line { from { opacity: 0; transform: translateY(5px); } }
+
+@media (max-height: 720px) { .career-pinned .stop-point { display: none; } .career-pinned .career-head { padding-top: 80px; } .career-pinned .is-now .stop-title { font-size: 1.2rem; } }
+@media (max-height: 650px) { .career-pinned .career-world { top: 45%; } .career-pinned .stop-card { padding: 12px 16px; gap: 3px; } .career-pinned .is-now .stop-title { font-size: 1.08rem; } .career-pinned .career-foot { padding-bottom: 16px; } }
